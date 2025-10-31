@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp3.MainPage"
+             Title="Analog Clock">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,0" Spacing="25">
+
+            <Label Text="Analog Clock" FontSize="32" FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <!-- Часы -->
+            <Grid HorizontalOptions="Center" VerticalOptions="Center" 
+                  HeightRequest="320" WidthRequest="320">
+
+                <!-- Циферблат -->
+                <Ellipse WidthRequest="300" HeightRequest="300" Stroke="Black" 
+                        StrokeThickness="4" Fill="White" />
+
+                <!-- Метки часов -->
+                <BoxView Color="Black" WidthRequest="4" HeightRequest="20" Rotation="0" 
+                         HorizontalOptions="Center" VerticalOptions="Center" TranslationY="-140" />
+                <BoxView Color="Black" WidthRequest="4" HeightRequest="20" Rotation="30" 
+                         HorizontalOptions="Center" VerticalOptions="Center" TranslationX="70" TranslationY="-121" />
+                <BoxView Color="Black" WidthRequest="4" HeightRequest="20" Rotation="60" 
+                         HorizontalOptions="Center" VerticalOptions="Center" TranslationX="121" TranslationY="-70" />
+                <BoxView Color="Black" WidthRequest="4" HeightRequest="20" Rotation="90" 
+                         HorizontalOptions="Center" VerticalOptions="Center" TranslationX="140" TranslationY="0" />
+                <BoxView Color="Black" WidthRequest="4" HeightRequest="20" Rotation="120" 
+                         HorizontalOptions="Center" VerticalOptions="Center" TranslationX="121" TranslationY="70" />
+                <BoxView Color="Black" WidthRequest="4" HeightRequest="20" Rotation="150" 
+                         HorizontalOptions="Center" VerticalOptions="Center" TranslationX="70" TranslationY="121" />
+                <BoxView Color="Black" WidthRequest="4" HeightRequest="20" Rotation="180" 
+                         HorizontalOptions="Center" VerticalOptions="Center" TranslationY="140" />
+                <BoxView Color="Black" WidthRequest="4" HeightRequest="20" Rotation="210" 
+                         HorizontalOptions="Center" VerticalOptions="Center" TranslationX="-70" TranslationY="121" />
+                <BoxView Color="Black" WidthRequest="4" HeightRequest="20" Rotation="240" 
+                         HorizontalOptions="Center" VerticalOptions="Center" TranslationX="-121" TranslationY="70" />
+                <BoxView Color="Black" WidthRequest="4" HeightRequest="20" Rotation="270" 
+                         HorizontalOptions="Center" VerticalOptions="Center" TranslationX="-140" TranslationY="0" />
+                <BoxView Color="Black" WidthRequest="4" HeightRequest="20" Rotation="300" 
+                         HorizontalOptions="Center" VerticalOptions="Center" TranslationX="-121" TranslationY="-70" />
+                <BoxView Color="Black" WidthRequest="4" HeightRequest="20" Rotation="330" 
+                         HorizontalOptions="Center" VerticalOptions="Center" TranslationX="-70" TranslationY="-121" />
+
+                <!-- Часовая стрелка -->
+                <BoxView Color="Black" WidthRequest="6" HeightRequest="60" 
+                        Rotation="{Binding HourAngle}" VerticalOptions="Center"
+                        HorizontalOptions="Center" AnchorY="0.9" TranslationY="-25" />
+
+                <!-- Минутная стрелка -->
+                <BoxView Color="Blue" WidthRequest="4" HeightRequest="90" 
+                        Rotation="{Binding MinuteAngle}" VerticalOptions="Center"
+                        HorizontalOptions="Center" AnchorY="0.9" TranslationY="-35" />
+
+                <!-- Секундная стрелка -->
+                <BoxView Color="Red" WidthRequest="2" HeightRequest="110" 
+                        Rotation="{Binding SecondAngle}" VerticalOptions="Center"
+                        HorizontalOptions="Center" AnchorY="0.9" TranslationY="-43"/>
+
+                <!-- Центр часов -->
+                <Ellipse WidthRequest="14" HeightRequest="14" Fill="Black"
+                        VerticalOptions="Center" HorizontalOptions="Center" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
